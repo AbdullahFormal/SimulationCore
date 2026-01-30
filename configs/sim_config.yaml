@@ -1,0 +1,21 @@
+simulation:
+  num_steps: 100
+  num_runs: 500
+  random_seed: 42
+
+model:
+  type: dummy  # Options: dummy | ml
+  parameters:
+    noise_scale: 0.1
+    # For ML models, uncomment and specify:
+    # model_path: models/trained_model.pt
+
+metrics:
+  aggregate:
+    - mean
+    - std
+    - percentiles
+  
+output:
+  results_path: outputs/simulation_results.csv
+  metrics_path: outputs/summary_metrics.json
